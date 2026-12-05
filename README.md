@@ -6,44 +6,35 @@
 Arctic: Zephyr Rounded is a Kodi skin inspired by Arctic: Zephyr - Reloaded (and AH2) while following its own direction.
 Over the years, many features have been removed, added, redesigned, or completely reworked to better align with the goals of this project.
 
+<img width="1920" height="1080" alt="UMup58u" src="https://github.com/user-attachments/assets/f3f76942-879e-4e3c-8813-fce861a98740" />
+
 <img width="1920" height="1080" alt="0noB0CY" src="https://github.com/user-attachments/assets/5e7c2b47-17a1-41ab-92e8-c99f5b375618" />
 
 <img width="1920" height="1080" alt="tA0WWnl" src="https://github.com/user-attachments/assets/0988838f-0e87-4e62-bda6-3ce82d691481" />
 
-<img width="1920" height="1080" alt="UMup58u" src="https://github.com/user-attachments/assets/f3f76942-879e-4e3c-8813-fce861a98740" />
-
-## Installation for Kodi Piers:
+## Installation:
 
 1. In Kodi Settings > System > Add-ons :
 - Unknown Sources: "Enable"
 - Update official add-ons from: "Any repositories"
 
 2. Install nanomani repo from direct ZIP install:
-- Download: [repository.nanomani-1.0.zip](https://github.com/Nanomani/repository.nanomani/releases/download/v1.0/repository.nanomani-1.0.zip)
-  
-3. Install from Nanomani repo :
-- Nanomani Repository > Add-on repository > Jurialmunkey Alpha Repo
 
-4. Install from Nanomani repo
-- Nanomani Repository > Look and Feel > Skins > Arctic Zephir Rounded
+- Kodi Q	: [repository.nanomani-1.1.zip](https://github.com/Nanomani/repository.q.nanomani/releases/download/v1.1/repository.nanomani-1.1.zip)  
 
-## Installation for Kodi Omega:
+- Kodi Piers: [repository.nanomani-1.0.zip](https://github.com/Nanomani/repository.nanomani/releases/download/v1.0/repository.nanomani-1.0.zip)
+ 
+- Kodi Omega: [repository.nanomani-0.9.zip](https://github.com/Nanomani/repository.omega.nanomani/releases/download/v0.9/repository.nanomani-0.9.zip)  
 
-1. In Kodi Settings > System > Add-ons :
-- Unknown Sources: "Enable"
-- Update official add-ons from: "Any repositories"
 
-2. Install nanomani repo from direct ZIP install:
-- Download: [repository.nanomani-0.9.zip](https://github.com/Nanomani/repository.omega.nanomani/releases/download/v0.9/repository.nanomani-0.9.zip)
-  
-3. Install from Nanomani repo :
-- Nanomani Repository > Add-on repository > Jurialmunkey Alpha Repo
+3. Install from Nanomani repo :  
+- Nanomani Repository > Add-on repository > Jurialmunkey Alpha Repo  
 
-4. Install from Nanomani repo
+4. Install from Nanomani repo  
 - Nanomani Repository > Look and Feel > Skins > Arctic Zephir Rounded  
-
-5. After Skin installation "Restart" Kodi or manually check for updates
-- Kodi > Settings > Add-ons > Check for updates
+ 
+5. After Skin installation "Restart" Kodi or manually check for updates (Omega only)  
+- Kodi > Settings > Add-ons > Check for updates  
 
 ### 👉 **[Forum Kodi](https://forum.kodi.tv/showthread.php?tid=387634)**  
 

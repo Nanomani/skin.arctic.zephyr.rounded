@@ -20,11 +20,11 @@ Over the years, many features have been removed, added, redesigned, or completel
 
 2. Install nanomani repo from direct ZIP install:
 
-- Kodi Q	: [repository.nanomani-1.1.zip](https://github.com/Nanomani/repository.q.nanomani/releases/download/v1.1/repository.nanomani-1.1.zip)  
+- Kodi Q	(v23): [repository.nanomani-1.1.zip](https://github.com/Nanomani/repository.q.nanomani/releases/download/v1.1/repository.nanomani-1.1.zip)  
 
-- Kodi Piers: [repository.nanomani-1.0.zip](https://github.com/Nanomani/repository.nanomani/releases/download/v1.0/repository.nanomani-1.0.zip)
+- Kodi Piers (v22): [repository.nanomani-1.0.zip](https://github.com/Nanomani/repository.nanomani/releases/download/v1.0/repository.nanomani-1.0.zip)
  
-- Kodi Omega: [repository.nanomani-0.9.zip](https://github.com/Nanomani/repository.omega.nanomani/releases/download/v0.9/repository.nanomani-0.9.zip)  
+- Kodi Omega (v21): [repository.nanomani-0.9.zip](https://github.com/Nanomani/repository.omega.nanomani/releases/download/v0.9/repository.nanomani-0.9.zip)  
 
 
 3. Install from Nanomani repo :  

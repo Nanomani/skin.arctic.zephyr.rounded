@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1130">
+    <defaultcontrol always="true">6050</defaultcontrol>
+
+    <!-- FOCUS FIRST CAST -->
+
+    <onload>AlarmClock(InitFocusOsdCast,Control.SetFocus(6050,0,absolute),00:00,silent)</onload>
+
+    <!-- INIT TMDB HELPER -->
+
+    <onload>SetProperty(TMDbHelper.WidgetContainer,6050,1130)</onload>
+    <!-- <onunload>ClearProperty(TMDbHelper.WidgetContainer,1130)</onunload> -->
+
+    <!-- INIT CAST DIALOG INFO -->
+
+    <onload>ClearProperty(OpenInfoCastOSD,Home)</onload>
+    <onunload>ClearProperty(OpenInfoCastOSD,Home)</onunload>
+
+    <!-- FOCUS BUTTON PLAY / PAUSE -->
+
+    <onunload condition="!Player.PauseEnabled">setfocus(15)</onunload>
+    <onunload condition="Player.PauseEnabled">setfocus(14)</onunload>
+
+    <include>Animation_Common_Fade_In</include>
+    <include>Animation_Common_Fade_Out</include>
+
+    <controls>
+
+        <!-- TITLE -->
+
+        <control type="label">
+            <top>60</top>
+            <left>92</left>
+            <aligny>center</aligny>
+            <height>64</height>
+            <font>Small24</font>
+            <label>$INFO[Container(6050).ListItem.Label] $INFO[Container(6050).ListItem.Label2,$LOCALIZE[20347] ,]</label>
+            <textcolor>$VAR[Color_OSD_Panel_White70]</textcolor>
+            <selectedcolor>$VAR[Color_OSD_Panel_White70]</selectedcolor>
+        </control>
+        <control type="label">
+            <top>60</top>
+            <right>90</right>
+            <aligny>center</aligny>
+            <align>right</align>
+            <height>64</height>
+            <font>Small24</font>
+            <label>$INFO[Container(6050).NumItems] $LOCALIZE[344] ($INFO[Container(6050).CurrentItem]$INFO[Container(6050).NumItems, / ,])</label>
+            <textcolor>$VAR[Color_OSD_Panel_White70]</textcolor>
+            <selectedcolor>$VAR[Color_OSD_Panel_White70]</selectedcolor>
+            <visible>Integer.IsGreater(Container(6050).NumItems,0)</visible>
+        </control>
+
+        <!-- LINE HORIZONTAL -->
+
+        <control type="image">
+            <top>113</top>
+            <left>80</left>
+            <right>80</right>
+            <height>1</height>
+            <include content="Texture_Dialog_Line">
+                <param name="colordiffuse" value="$VAR[Color_OSD_Dialog_Border]" />
+            </include>
+        </control>
+
+        <control type="group">
+            <visible>!Window.IsActive(DialogVideoInfo.xml)</visible>
+            <visible>!Window.IsActive(videobookmarks)</visible>
+
+            <include content="Object_Spinner_Busy">
+                <param name="label_spinner" value="$LOCALIZE[31575]..." />
+                <param name="centertop" value="230" />
+                <param name="centerleft" value="50%" />
+                <param name="visible" value="Container(6050).IsUpdating" />
+            </include>
+
+            <!-- CAST LIST -->
+
+            <control type="fixedlist" id="6050">
+                <visible allowhiddenfocus="true">!Container(6050).IsUpdating</visible>
+
+                <include>Animation_Horizontal_Scrolltime_Fanart_Cast_Square_Dialog_Info</include>
+
+                <top>130</top>
+                <height>400</height>
+                <left>72</left>
+                <right>72</right>
+
+                <onup>Close</onup>
+                <ondown>60507</ondown>
+
+                <onleft>6050</onleft>
+                <onright>6050</onright>
+
+                <onfocus>SetProperty(TMDbHelper.WidgetContainer,6050,1130)</onfocus>
+
+                <onclick>SetProperty(OpenInfoCastOSD,1,Home)</onclick>
+                <onclick>Action(Info)</onclick>
+
+                <pagecontrol>60507</pagecontrol>
+                <orientation>horizontal</orientation>
+                <focusposition>1</focusposition>
+                <movement>6</movement>
+                <preloaditems>2</preloaditems>
+
+                <itemlayout height="335" width="222">
+                    <control type="group">
+                        <height>325</height>
+                        <include content="Layout_Widget_Poster">
+                            <param name="texture_diffuse" value="poster_w202_h305" />
+                            <param name="id" value="6050" />
+                        </include>
+                    </control>
+                    <control type="textbox">
+                        <visible>!Container.Content(sets)</visible>
+                        <left>30</left>
+                        <bottom>-62</bottom>
+                        <width>162</width>
+                        <height>70</height>
+                        <align>center</align>
+                        <font>Tiny</font>
+                        <textcolor>PanelWhite70</textcolor>
+                        <selectedcolor>PanelWhite70</selectedcolor>
+                        <label>$VAR[Label_Dialog_Info_Video_Extended_Line_1]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="335" width="222">
+                    <control type="group">
+                        <height>325</height>
+                        <include content="Layout_Widget_Poster_Focus">
+                            <param name="texture_diffuse" value="poster_w202_h305" />
+                            <param name="id" value="6050" />
+                        </include>
+                    </control>
+                    <control type="textbox">
+                        <left>30</left>
+                        <bottom>-62</bottom>
+                        <width>162</width>
+                        <height>70</height>
+                        <align>center</align>
+                        <font>Tiny</font>
+                        <textcolor>PanelWhite70</textcolor>
+                        <selectedcolor>PanelWhite70</selectedcolor>
+                        <label>$VAR[Label_Dialog_Info_Video_Extended_Line_1]</label>
+                    </control>
+                </focusedlayout>
+
+                <content>$VAR[Def_OSD_Cast]</content>
+            </control>
+
+            <!-- SCROLLBAR  -->
+
+            <include content="Object_Scrollbar_Dialog_Horizontal">
+                <param name="scrollid" value="60507" />
+                <param name="onup" value="6050" />
+                <param name="ondown" value="6050" />
+                <param name="onback" value="6050" />
+                <param name="width" value="View_List_Width" />
+                <param name="bottom" value="532" />
+                <param name="right" value="80" />
+            </include>
+        </control>
+    </controls>
+</window>

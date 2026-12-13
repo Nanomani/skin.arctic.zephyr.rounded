@@ -274,7 +274,7 @@
         <control type="group">
             <visible>Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsVisible(fullscreeninfo) | Window.IsVisible(videoosd) | !String.IsEmpty(Player.SeekNumeric) | Window.IsVisible(DialogPVRChannelGuide.xml)</visible>
 
-            <visible>!Window.IsVisible(DialogBusy.xml) + !Window.IsVisible(DialogNotification.xml) + !Window.IsVisible(DialogVideoInfo.xml) + !Window.IsVisible(DialogMusicInfo.xml) + !Window.IsVisible(DialogSlider.xml) + !Window.IsVisible(DialogSettings.xml) + !Window.IsVisible(DialogVolumeBar.xml) + !Window.IsVisible(GameOSD.xml) + !Window.IsVisible(VideoOSDBookmarks.xml)</visible>
+            <visible>!Window.IsVisible(DialogBusy.xml) + !Window.IsVisible(DialogNotification.xml) + !Window.IsVisible(DialogVideoInfo.xml) + !Window.IsVisible(DialogMusicInfo.xml) + !Window.IsVisible(DialogSlider.xml) + !Window.IsVisible(DialogSettings.xml) + !Window.IsVisible(DialogVolumeBar.xml) + !Window.IsVisible(GameOSD.xml) + !Window.IsVisible(VideoOSDBookmarks.xml) + !Window.IsVisible(Custom_1130_OSD_Video_Cast.xml)</visible>
 
             <visible>[!VideoPlayer.Content(livetv) + !String.IsEmpty(Player.TimeRemaining)] | [VideoPlayer.Content(livetv) + VideoPlayer.HasEpg]</visible>
             <visible>!$EXP[OSD_Video_Show_Plot_On_Pause] + String.IsEmpty(Window(Home).Property(OSDVideo_Show_PLOT))</visible>
@@ -1366,7 +1366,7 @@
 
         <!-- MOVIES / TV SHOWS DETAILED INFO / MUSIC VIDEO - INIT -->
 
-        <ondown condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID) + !String.IsEqual(Skin.String(osd_down_action),1)">Close</ondown>
+        <ondown condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID) + !String.IsEqual(Skin.String(osd_down_action),1) + !String.IsEqual(Skin.String(osd_down_action),4)">Close</ondown>
 
         <ondown condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID) + String.IsEmpty(Skin.String(osd_down_action))">SetProperty(OSDVideo_DIALOG_VIDEO_INFO,1,Home)</ondown>
 
@@ -1387,6 +1387,10 @@
         <!-- HIDE OSD -->
 
         <ondown condition="!$EXP[IsPlayingYoutube] + String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + String.IsEmpty(VideoPlayer.DBID) + String.IsEqual(Skin.String(osd_down_action),3)">Close</ondown>
+
+        <!-- CASTING -->
+
+        <ondown condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID) + !VideoPlayer.Content(musicvideos) + String.IsEqual(Skin.String(osd_down_action),4)">ActivateWindow(1130)</ondown>
 
         <!-- AUTO PAUSE FOR DIALOG INFO -->
 
@@ -1829,6 +1833,22 @@
             <onclick condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID)">SetProperty(OSDVideo_DIALOG_VIDEO_INFO,1,Home)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID)">$VAR[Def_Dialog_Info_Currently_Playing_Item_VideoOSD]</onclick>
         </include>
+
+        <!-- TVSHOW - CAST -->
+
+        <include content="Object_OSD_Button">
+            <param name="visible" value="!String.IsEqual(Skin.String(osd_down_action),4)" />
+            <param name="left" value="-47" />
+            <param name="icon" value="osd/users.png" />
+            <param name="id" value="23" />
+            <param name="groupid" value="7399" />
+            <param name="back_colordiffuse" value="$VAR[Color_OSD_Button_Background]" />
+            <param name="show_not_enabled" value="true" />
+            <align>right</align>
+            <include>Def_OSD_UpDown_Video_Info</include>
+            <enable>!String.IsEmpty(VideoPlayer.Title) + !String.IsEmpty(VideoPlayer.DBID)</enable>
+            <onclick>ActivateWindow(1130)</onclick>
+        </include>
     </include>
 
     <include name="OSD_Right_ExtraInfo_Movies">
@@ -1880,6 +1900,22 @@
 
             <onclick condition="String.IsEmpty(Window(Home).Property(OSDVideo_Show_INFO)) + String.IsEmpty(Window(Home).Property(OSDVideo_DONT_AUTO_CLOSE)) + !String.IsEmpty(VideoPlayer.DBID) + !VideoPlayer.Content(musicvideos)">$VAR[Def_Dialog_Info_Currently_Playing_Item_VideoOSD]</onclick>
         </include>
+
+        <!-- MOVIE - CAST -->
+
+        <include content="Object_OSD_Button">
+            <param name="visible" value="!String.IsEqual(Skin.String(osd_down_action),4)" />
+            <param name="left" value="-47" />
+            <param name="icon" value="osd/users.png" />
+            <param name="id" value="23" />
+            <param name="groupid" value="7399" />
+            <param name="back_colordiffuse" value="$VAR[Color_OSD_Button_Background]" />
+            <param name="show_not_enabled" value="true" />
+            <align>right</align>
+            <include>Def_OSD_UpDown_Video_Info</include>
+            <enable>!String.IsEmpty(VideoPlayer.Title) + !String.IsEmpty(VideoPlayer.DBID)</enable>
+            <onclick>ActivateWindow(1130)</onclick>
+        </include>
     </include>
 
     <!-- ========================= -->
@@ -1890,9 +1926,9 @@
         <control type="group">
             <animation effect="fade" start="100" end="0" time="250" condition="[Window.IsVisible(DialogSlider.xml) | [Skin.HasSetting(hide.osd.video.on.pause) + Player.Paused]] + !Player.Seeking + !Player.Forwarding + !Player.Rewinding + !Window.IsVisible(videoosd)">Conditional</animation>
 
-            <animation effect="fade" start="100" end="0" time="250" condition="Player.HasGame | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(VideoOSDBookmarks.xml) | Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogPVRChannelsOSD.xml) | Window.IsVisible(DialogPVRChannelGuide.xml)">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="250" condition="Player.HasGame | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(VideoOSDBookmarks.xml) | Window.IsVisible(Custom_1130_OSD_Video_Cast.xml) | Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogPVRChannelsOSD.xml) | Window.IsVisible(DialogPVRChannelGuide.xml)">Conditional</animation>
 
-            <animation effect="slide" start="0" end="0,74" time="150" condition="Window.IsVisible(VideoOSDBookmarks.xml)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,74" time="150" condition="Window.IsVisible(VideoOSDBookmarks.xml) | Window.IsVisible(Custom_1130_OSD_Video_Cast.xml)">Conditional</animation>
 
             <include>Animation_OSD_Fade_Open_Close</include>
 
@@ -2471,7 +2507,7 @@
             <!-- OSD - SEEKBAR - VIDEO -->
 
             <control type="group">
-                <animation effect="slide" start="0" end="0,-74" time="150" condition="Window.IsVisible(videoosd) + !Window.IsVisible(VideoOSDBookmarks.xml)">Conditional</animation>
+                <animation effect="slide" start="0" end="0,-74" time="150" condition="Window.IsVisible(videoosd) + !Window.IsVisible(VideoOSDBookmarks.xml) + !Window.IsVisible(Custom_1130_OSD_Video_Cast.xml)">Conditional</animation>
                 <animation effect="slide" start="0" end="0,-39" time="150" condition="[VideoPlayer.Content(livetv) | VideoPlayer.Content(files)] + Skin.HasSetting(pvr.showtechnicalinfo)">Conditional</animation>
 
                 <bottom>40</bottom>

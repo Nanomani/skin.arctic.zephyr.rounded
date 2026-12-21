@@ -671,7 +671,13 @@
         [Player.HasAudio + Skin.HasSetting(show.global.visualisation.background.music) + !Window.IsVisible(Home) + !$EXP[View_Search_Global_Background] + $EXP[View_Flix]]
     ]</expression>
 
-    <expression name="Show_Music_FullScreen_In_Background">Player.HasAudio + !$EXP[View_Flix]</expression>
+    <expression name="Show_Music_FullScreen_In_Background">Player.HasAudio + [
+        [!$EXP[View_Flix] + !Window.IsVisible(Home)] |
+        [Window.IsVisible(Home) + $EXP[Home_Is_Flix] + Skin.HasSetting(show.furniture.nowplaying.extended.home) + $EXP[Extended_Now_Playing_Is_Visible]] |
+        [Window.IsVisible(Home) + !$EXP[Home_Is_Flix]] |
+        [Window.IsVisible(Home) + Control.HasFocus(9099)]
+    ]
+    </expression>
 
     <!-- MINI PLAYER -->
 

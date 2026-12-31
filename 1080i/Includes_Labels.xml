@@ -633,8 +633,21 @@
     </variable>
 
     <variable name="Label_Duration_Ext">
-        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] $INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
-        <value condition="!Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
+
+        <!-- H 00m -->
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + !Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] 00$LOCALIZE[31062]</value>
+
+        <!-- H 01m -->
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + !Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] 0$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
+
+        <!-- H 10m -->
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] $INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
+
+        <!-- 01m -->
+        <value condition="!Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + !Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9)">0$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
+
+        <!-- 10m -->
+        <value condition="!Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
     </variable>
 
     <variable name="Label_Studio">
@@ -932,19 +945,18 @@
     </variable>
 
     <variable name="Label_Duration_Time_Check">
+        <!-- Minute -->
         <value condition="!Integer.IsGreater(ListItem.Duration(mins),0) + !Skin.HasSetting(show.time.format.hh.mm)">$INFO[ListItem.Duration(mins),, $LOCALIZE[31074]]</value>
 
-        <value condition="Integer.IsGreater(ListItem.Duration(mm),0) + Skin.HasSetting(show.time.format.hh.mm) + Integer.IsGreater(ListItem.Duration(h),0)">$INFO[ListItem.Duration(h),,$LOCALIZE[31061]] $INFO[ListItem.Duration(mm),,$LOCALIZE[31062]]</value>
+        <!-- H mm -->
+        <value condition="Integer.IsGreater(ListItem.Duration(h),0) + Skin.HasSetting(show.time.format.hh.mm)">$INFO[ListItem.Duration(h),,$LOCALIZE[31061]] $INFO[ListItem.Duration(mm),,$LOCALIZE[31062]]</value>
 
-        <value condition="Integer.IsGreater(ListItem.Duration(mm),0) + Skin.HasSetting(show.time.format.hh.mm) + !Integer.IsGreater(ListItem.Duration(h),0)">$INFO[ListItem.Duration(mm),,$LOCALIZE[31062]]</value>
+        <!-- mm -->
+        <value condition="!Integer.IsGreater(ListItem.Duration(h),0) + Integer.IsGreater(ListItem.Duration(mm),0) + Skin.HasSetting(show.time.format.hh.mm)">$INFO[ListItem.Duration(mm),,$LOCALIZE[31062]]</value>
 
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + !Skin.HasSetting(show.time.format.hh.mm)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration),,$LOCALIZE[31062]]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + !Skin.HasSetting(show.time.format.hh.mm)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration),,$LOCALIZE[31062]]</value>
 
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.H)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.M)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9) + Skin.HasSetting(show.time.format.hh.mm)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] $INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
-
-        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.H)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.M)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + !Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration.M),9) + Skin.HasSetting(show.time.format.hh.mm)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),,$LOCALIZE[31061]] $INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),0,$LOCALIZE[31062]]</value>
-
-        <value condition="String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.H)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration.M)) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0) + Skin.HasSetting(show.time.format.hh.mm)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),,$LOCALIZE[31062]]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + Skin.HasSetting(show.time.format.hh.mm)">$VAR[Label_Duration_Ext]</value>
 
         <value>$INFO[ListItem.Duration(mins),, $LOCALIZE[31074]]</value>
     </variable>
